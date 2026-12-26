@@ -75,8 +75,12 @@
     const CUSTOMER_BILLING_WEB_APP_URL = "PASTE_DEPLOYED_CUSTOMER_BILLING_WEB_APP_URL_HERE";
     const form = document.getElementById("billing-form");
     const status = document.getElementById("status");
+<<<<<<< HEAD
     const deployedUrl = CUSTOMER_BILLING_WEB_APP_URL.startsWith("https://script.google.com/macros/s/") &&
       CUSTOMER_BILLING_WEB_APP_URL.endsWith("/exec");
+=======
+    const deployedUrl = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(CUSTOMER_BILLING_WEB_APP_URL);
+>>>>>>> d108911c26a47e34f7d39b957706efce935f9c12
 
     if (deployedUrl) {
       form.action = CUSTOMER_BILLING_WEB_APP_URL;
@@ -90,4 +94,8 @@
     }
   </script>
 </body>
+<<<<<<< HEAD
 </html>
+=======
+</html>
+>>>>>>> d108911c26a47e34f7d39b957706efce935f9c12
