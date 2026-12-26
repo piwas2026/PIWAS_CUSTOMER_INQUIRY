@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Pilar Water & Electric Works (PIWAS) - Unified Mobile & Desktop Management App">
+
+  <!-- Mobile & Desktop PWA Standalone Capability -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PIWAS App">
+  <meta name="theme-color" content="#0284c7">
+
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>PIWAS - Pilar Water & Electric Works (Mobile & Desktop App)</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body, html {
+      width: 100%;
+      min-height: 100%;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow: auto;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #splash-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0284c7 0%, #0f172a 100%);
+      color: white;
+      z-index: 99999;
+      transition: opacity 0.35s ease-out;
+      text-align: center;
+      padding: 24px;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .splash-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      margin-bottom: 18px;
+      background: white;
+      padding: 8px;
+      object-fit: contain;
+    }
+    .splash-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .splash-subtitle {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 14px;
+    }
+    .device-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 14px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .splash-status {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .mobile-action-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 300px;
+    }
+    .btn-portal-primary {
+      display: block;
+      width: 100%;
+      background: #ffffff;
+      color: #0284c7;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+    .btn-staff-secondary {
+      background: rgba(255,255,255,0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    #pwa-install-container {
+      display: none;
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      color: #0f172a;
+      padding: 10px 16px;
+      border-radius: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      z-index: 100000;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid #0284c7;
+      max-width: 92vw;
+    }
+    .btn-install {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-dismiss {
+      background: transparent;
+      color: #64748b;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Native Web Splash Screen -->
+  <div id="splash-container">
+    <img class="splash-logo" src="icons/Icon-192.png" alt="PIWAS Logo" onerror="this.style.display='none'">
+    <h1 class="splash-title">PILAR WATER & ELECTRIC</h1>
+    <p class="splash-subtitle">PIWAS Unified Mobile & Desktop System</p>
+    <div id="splash-device-chip" class="device-chip">🔍 Detecting device...</div>
+    <div class="spinner" id="splash-spinner"></div>
+    <div id="splash-text" class="splash-status">Loading PIWAS App...</div>
+
+    <div class="mobile-action-group">
+      <a href="portal.html?mode=mobile" class="btn-portal-primary">📱 Consumer Mobile App Portal</a>
+      <button type="button" id="btnContinueFullApp" class="btn-staff-secondary">⚙️ Continue to Staff / Reader App</button>
+    </div>
+  </div>
+
+  <!-- Adaptive PWA Install Prompt Banner -->
+  <div id="pwa-install-container">
+    <span id="pwa-install-label" style="font-size: 0.8rem; font-weight: 700; color: #0369a1;">📲 Install PIWAS App</span>
+    <button id="pwa-install-btn" class="btn-install">INSTALL</button>
+    <button id="pwa-dismiss-btn" class="btn-dismiss" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <script>
+    function piwasDetectDevice() {
+      const ua = (navigator.userAgent || '').toLowerCase();
+      const width = window.innerWidth || screen.width || 1024;
+      const isIOS = /iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /android/.test(ua);
+      const isMobileUA = isIOS || isAndroid || /mobile|phone|blackberry|opera mini|iemobile/.test(ua);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      let mode = 'desktop';
+      let label = '💻 Desktop App Mode Detected';
+      if (width < 768 || isMobileUA) {
+        mode = 'mobile';
+        label = isIOS
+          ? '📱 iPhone / iOS Mobile App Detected'
+          : (isAndroid ? '📱 Android Mobile App Detected' : '📱 Mobile App Mode Detected');
+      } else if (width < 1024) {
+        mode = 'tablet';
+        label = '📲 Tablet App Mode Detected';
+      }
+
+      return { mode, label, isIOS, isAndroid, isMobileUA, isStandalone };
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const forceStaffApp = urlParams.get('app') === 'staff';
+    const detected = piwasDetectDevice();
+
+    const chipEl = document.getElementById('splash-device-chip');
+    const splashTextEl = document.getElementById('splash-text');
+    const installLabelEl = document.getElementById('pwa-install-label');
+
+    if (chipEl) chipEl.textContent = detected.label;
+
+    // Kung Mobile Client ang abli ug wala gipili ang ?app=staff, auto-switch sa 100% Native Mobile App UI (portal.html)
+    let mobileRedirectTimer = null;
+    if (detected.mode === 'mobile' && !forceStaffApp) {
+      if (splashTextEl) splashTextEl.textContent = 'Opening Mobile App Interface...';
+      mobileRedirectTimer = setTimeout(() => {
+        window.location.replace('portal.html?mode=mobile');
+      }, 650);
+    } else {
+      if (splashTextEl) {
+        splashTextEl.textContent = detected.mode === 'mobile'
+          ? 'Loading PIWAS Staff Mobile System...'
+          : 'Loading PIWAS Desktop System...';
+      }
+      // Load Flutter Web Bootstrapper para sa Staff/Admin/Meter Reader App
+      const flutterScript = document.createElement('script');
+      flutterScript.src = 'flutter_bootstrap.js';
+      flutterScript.async = true;
+      document.body.appendChild(flutterScript);
+    }
+
+    document.getElementById('btnContinueFullApp').addEventListener('click', () => {
+      if (mobileRedirectTimer) clearTimeout(mobileRedirectTimer);
+      window.location.href = '?app=staff';
+    });
+
+    if (installLabelEl) {
+      installLabelEl.textContent = detected.mode === 'desktop'
+        ? '💻 Install PIWAS Desktop App'
+        : '📲 Install PIWAS Mobile App';
+    }
+
+    // PWA Install Prompt Handler
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const banner = document.getElementById('pwa-install-container');
+      if (banner && !detected.isStandalone) banner.style.display = 'flex';
+    });
+
+    const installBtn = document.getElementById('pwa-install-btn');
+    const dismissBtn = document.getElementById('pwa-dismiss-btn');
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          document.getElementById('pwa-install-container').style.display = 'none';
+        }
+      });
+    }
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', () => {
+        document.getElementById('pwa-install-container').style.display = 'none';
+      });
+    }
+
+    // Hide Splash when Flutter initializes
+    window.addEventListener('flutter-first-frame', function () {
+      const splash = document.getElementById('splash-container');
+      if (splash) {
+        splash.style.opacity = '0';
+        setTimeout(() => splash.remove(), 350);
+      }
+    });
+
+    setTimeout(() => {
+      const splash = document.getElementById('splash-container');
+      if (splash && splash.style.opacity !== '0') {
+        splash.style.opacity = '0';
+        setTimeout(() => splash.remove(), 350);
+      }
+    }, 12000);
+  </script>
+</body>
+</html>
