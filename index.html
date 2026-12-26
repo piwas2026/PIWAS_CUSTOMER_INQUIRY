@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#075985" />
+  <meta name="description" content="Tingnan ang iyong buwanang PIWAS water o electric bill." />
+  <title>PIWAS | Customer Billing</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #0f172a; background: #f1f5f9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 24px 14px; }
+    main { width: min(100%, 680px); margin: 0 auto; }
+    .brand, .panel, .bill { background: #fff; border: 1px solid #dbe3ec; border-radius: 16px; box-shadow: 0 8px 24px #0f172a0b; }
+    .brand { margin-bottom: 16px; padding: 22px; color: #fff; background: linear-gradient(135deg, #075985, #0284c7); }
+    .brand h1 { margin: 0; font-size: clamp(1.35rem, 5vw, 1.8rem); }
+    .brand p { margin: 7px 0 0; color: #e0f2fe; font-size: .94rem; }
+    .panel { padding: 20px; }
+    h2 { margin: 0 0 6px; font-size: 1.12rem; }
+    .hint, .muted { color: #64748b; font-size: .88rem; line-height: 1.5; }
+    .hint { margin: 0 0 18px; }
+    label { display: block; margin: 14px 0 6px; font-size: .86rem; font-weight: 700; }
+    input, select, button { width: 100%; min-height: 46px; border-radius: 10px; font: inherit; }
+    input, select { padding: 10px 12px; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; }
+    input:focus, select:focus { outline: 3px solid #bae6fd; border-color: #0284c7; }
+    button { border: 0; padding: 10px 14px; color: #fff; background: #0369a1; font-weight: 750; cursor: pointer; }
+    button:hover { background: #075985; }
+    button:disabled { cursor: wait; opacity: .65; }
+    .status { min-height: 1.5em; margin: 12px 0 0; color: #475569; font-size: .9rem; }
+    .status.error { color: #b91c1c; }
+    .status.success { color: #047857; }
+    .account-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .account-head h2 { margin: 0; }
+    .account-meta { margin: 5px 0 0; color: #64748b; font-size: .88rem; }
+    .balance { margin: 14px 0 18px; padding: 16px; border-radius: 12px; background: #f0f9ff; border: 1px solid #bae6fd; }
+    .balance span { display: block; color: #075985; font-size: .82rem; font-weight: 700; }
+    .balance strong { display: block; margin-top: 4px; color: #0c4a6e; font-size: 1.65rem; }
+    .filter { margin: 18px 0 12px; }
+    .bill { margin-top: 12px; padding: 16px; box-shadow: none; }
+    .bill h3 { margin: 0 0 12px; color: #075985; font-size: 1rem; }
+    .bill-row { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: .9rem; }
+    .bill-row span:first-child { color: #64748b; }
+    .bill-row span:last-child { text-align: right; font-weight: 650; }
+    .bill-total { margin-top: 4px; border-bottom: 0; font-size: 1rem; font-weight: 800; }
+    .empty { padding: 22px 10px; color: #64748b; text-align: center; }
+    .small-button { width: auto; min-height: 36px; padding: 7px 11px; background: #e2e8f0; color: #334155; font-size: .82rem; }
+    .small-button:hover { background: #cbd5e1; }
+    [hidden] { display: none !important; }
+    @media (max-width: 430px) { body { padding: 14px 10px; } .panel { padding: 16px; } .account-head { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <h1>PIWAS Customer Billing</h1>
+      <p>Tingnan ang iyong buwanang water o electric billing statement.</p>
+    </header>
+
+    <section id="sign-in" class="panel" aria-labelledby="sign-in-title">
+      <h2 id="sign-in-title">I-verify ang iyong account</h2>
+      <p class="hint">Ilagay ang account number at pribadong PIN na ibinigay ng PIWAS office. Bubuksan ang statement sa bagong tab.</p>
+      <form id="billing-form" method="post" target="_blank">
+        <input type="hidden" name="action" value="customer_billing" />
+        <label for="account-no">Account Number</label>
+        <input id="account-no" name="account_no" required maxlength="64" autocomplete="username" placeholder="Hal. BAG-0001" />
+        <label for="customer-pin">Customer PIN</label>
+        <input id="customer-pin" name="pin" type="password" required minlength="8" maxlength="12" pattern="[0-9]{8,12}" inputmode="numeric" autocomplete="off" placeholder="8–12 digit na PIN" />
+        <button id="submit-button" type="submit" style="margin-top:18px">Tingnan ang Aking Bill</button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">Huwag ibahagi ang iyong PIN. Kung wala ka pa nito o nakalimutan mo, makipag-ugnayan sa PIWAS office.</p>
+    </section>
+  </main>
+
+  <script>
+    const CUSTOMER_BILLING_WEB_APP_URL = "PASTE_DEPLOYED_CUSTOMER_BILLING_WEB_APP_URL_HERE";
+    const form = document.getElementById("billing-form");
+    const status = document.getElementById("status");
+    const deployedUrl = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(CUSTOMER_BILLING_WEB_APP_URL);
+
+    if (deployedUrl) {
+      form.action = CUSTOMER_BILLING_WEB_APP_URL;
+      status.textContent = "Huwag ibahagi ang iyong PIN. Kung wala ka pa nito o nakalimutan mo, makipag-ugnayan sa PIWAS office.";
+    } else {
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        status.className = "status error";
+        status.textContent = "Hindi pa naka-configure ang billing service. Makipag-ugnayan sa PIWAS office.";
+      });
+    }
+  </script>
+</body>
+</html>
