@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Electric Service Logo">
+  <defs>
+    <linearGradient id="elecGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="55%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="boltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="92" fill="#ffffff" />
+  <circle cx="100" cy="100" r="82" fill="url(#elecGrad)" />
+  <circle cx="100" cy="100" r="74" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-dasharray="10 6" />
+  <path d="M112 38L62 108h35l-11 54 52-72h-36l10-52z" fill="url(#boltGrad)" stroke="#78350f" stroke-width="3" stroke-linejoin="round" />
+</svg>

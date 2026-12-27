@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- PIWAS Billing Inquiry App Theme -->
+    <style name="Theme.PIWASBILLINGINQUIRY" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Sky blue primary color matching PIWAS brand -->
+        <item name="colorPrimary">#0284c7</item>
+        <item name="colorPrimaryVariant">#0369a1</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <!-- Secondary / accent -->
+        <item name="colorSecondary">#f59e0b</item>
+        <item name="colorSecondaryVariant">#d97706</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <!-- Status bar matches primary -->
+        <item name="android:statusBarColor">#0284c7</item>
+        <item name="android:navigationBarColor">#0f172a</item>
+        <item name="android:windowBackground">#f8fafc</item>
+    </style>
+</resources>
